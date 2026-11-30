@@ -27,26 +27,49 @@ const POSTS = [
 
 function PostCard({ post }) {
   return (
-    <article className="flex flex-col justify-between rounded-2xl bg-black p-5 md:p-5">
+    <article className="flex flex-col justify-between rounded-2xl bg-black p-6 transition hover:ring-1 hover:ring-white/10 md:p-7">
       <div>
-        <time className="text-[10px] font-medium text-white">{post.date}</time>
+        <time
+          dateTime={post.date}
+          className="text-xs font-medium text-neutral-400"
+        >
+          {post.date}
+        </time>
 
-        <h3 className="mt-4 text-lg font-semibold leading-snug tracking-tight text-white md:text-[15px]">
-          <a href="#" className="hover:underline">{post.title}</a>
+        <h3 className="mt-3 text-lg font-semibold leading-snug tracking-tight text-white md:text-xl">
+          <a
+            href="#"
+            className="transition hover:underline focus:outline-none focus-visible:underline"
+          >
+            {post.title}
+          </a>
         </h3>
 
-        <p className="mt-3 text-xs leading-relaxed text-neutral-400 md:text-[10px]">
+        <p className="mt-3 text-sm leading-relaxed text-neutral-400 md:text-[15px]">
           {post.description}
         </p>
       </div>
 
       <div className="mt-6 flex items-center gap-3 md:mt-8">
-        <span className="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-white md:h-8 md:w-8">
-          {post.author.avatar && (
-            <img src={post.author.avatar} alt={post.author.name} className="h-full w-full object-cover" />
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white/90 text-xs font-semibold text-neutral-700">
+          {post.author.avatar ? (
+            <img
+              src={post.author.avatar}
+              alt={post.author.name}
+              className="h-full w-full object-cover"
+              loading="lazy"
+            />
+          ) : (
+            post.author.name
+              .split(" ")
+              .map((n) => n[0])
+              .slice(0, 2)
+              .join("")
           )}
         </span>
-        <span className="text-xs font-semibold text-white md:text-[10px]">{post.author.name}</span>
+        <span className="text-sm font-medium text-white md:text-[15px]">
+          {post.author.name}
+        </span>
       </div>
     </article>
   );
@@ -54,30 +77,30 @@ function PostCard({ post }) {
 
 export default function Newsroom({ posts = POSTS }) {
   return (
-    <section id="newsroom" className="w-full bg-neutral-900 py-12 md:py-16">
+    <section id="newsroom" className="w-full bg-neutral-900 py-14 md:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* header */}
-        <div className="text-center">
-          <h2 className="text-[28px] font-semibold tracking-tight text-white md:text-[26px]">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="text-3xl font-semibold tracking-tight text-white md:text-4xl">
             The newsroom
           </h2>
-          <p className="mx-auto mt-3 max-w-[260px] text-[13px] leading-relaxed text-white md:max-w-[220px] md:text-[10px]">
+          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-neutral-300 md:text-base">
             Follow our journey building a better product for users and teams.
           </p>
         </div>
 
         {/* cards */}
-        <div className="mt-8 grid grid-cols-1 gap-4 md:mt-10 md:grid-cols-3 md:gap-5">
+        <div className="mt-10 grid grid-cols-1 gap-5 md:mt-12 md:grid-cols-3 md:gap-6">
           {posts.map((post) => (
             <PostCard key={post.id} post={post} />
           ))}
         </div>
 
         {/* view more */}
-        <div className="mt-8 flex justify-center md:mt-10">
+        <div className="mt-10 flex justify-center md:mt-12">
           <a
             href="#"
-            className="w-full rounded-full border border-white/70 px-8 py-3 text-center text-xs font-medium text-white transition hover:bg-white hover:text-black md:w-auto md:py-1.5 md:text-[10px]"
+            className="inline-flex w-full items-center justify-center rounded-full border border-white/70 px-8 py-3 text-sm font-medium text-white transition hover:bg-white hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 sm:w-auto"
           >
             View more
           </a>

@@ -1,12 +1,12 @@
 const G = {
   products: {
-    title: "PRODUCTS",
+    title: "Products",
     links: ["Get the app", "Visa", "Passport", "Destination", "Visa pricing", "Account"],
   },
-  company: { title: "COMPANY", links: ["About us", "Careers", "Blogs", "Contact us"] },
-  partner: { title: "PARTNER", links: ["For export", "For agency", "For startup", "For corporate"] },
-  resources: { title: "RESOURCES", links: ["Support", "Help", "Legals", "Privacy policy"] },
-  explore: { title: "EXPLORE", links: ["Compare", "Community", "Wishlist"] },
+  company: { title: "Company", links: ["About us", "Careers", "Blogs", "Contact us"] },
+  partner: { title: "Partner", links: ["For export", "For agency", "For startup", "For corporate"] },
+  resources: { title: "Resources", links: ["Support", "Help", "Legals", "Privacy policy"] },
+  explore: { title: "Explore", links: ["Compare", "Community", "Wishlist"] },
 };
 
 const SOCIALS = [
@@ -50,9 +50,13 @@ const SOCIALS = [
 
 /* ---------- pieces ---------- */
 const Logo = () => (
-  <a href="/" className="inline-flex items-center gap-2" aria-label="livevisa home">
-    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white">
-      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" aria-hidden="true">
+  <a
+    href="/"
+    className="inline-flex items-center gap-2 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+    aria-label="livevisa home"
+  >
+    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white md:h-8 md:w-8">
+      <svg viewBox="0 0 24 24" className="h-4 w-4 md:h-4.5 md:w-4.5" fill="none" aria-hidden="true">
         <path
           d="M7 15.5c1.5 1.8 4.6 2.6 7 1.3 2.6-1.4 3.3-4.6 1.6-6.8-.9-1.2-2.4-1.9-3.9-1.7"
           stroke="#000"
@@ -62,17 +66,24 @@ const Logo = () => (
         <circle cx="8.2" cy="9.2" r="1.6" fill="#000" />
       </svg>
     </span>
-    <span className="text-[17px] font-semibold tracking-tight text-white md:text-sm">livevisa</span>
+    <span className="text-base font-semibold tracking-tight text-white md:text-lg">
+      livevisa
+    </span>
   </a>
 );
 
 const LinkColumn = ({ group }) => (
   <div>
-    <h4 className="text-[10px] font-semibold tracking-wide text-white md:text-[8px]">{group.title}</h4>
-    <ul className="mt-3 space-y-2.5 md:mt-3 md:space-y-2">
+    <h4 className="text-xs font-semibold uppercase tracking-wider text-white md:text-sm">
+      {group.title}
+    </h4>
+    <ul className="mt-3 space-y-2.5 md:mt-4">
       {group.links.map((l) => (
         <li key={l}>
-          <a href="#" className="text-[11px] text-neutral-400 transition hover:text-white md:text-[8px]">
+          <a
+            href="#"
+            className="text-sm text-neutral-400 transition hover:text-white focus:outline-none focus-visible:text-white focus-visible:underline"
+          >
             {l}
           </a>
         </li>
@@ -83,12 +94,18 @@ const LinkColumn = ({ group }) => (
 
 const Socials = () => (
   <div>
-    <h4 className="text-[10px] font-semibold tracking-wide text-white md:text-[8px]">FOLLOW US</h4>
-    <ul className="mt-3 flex items-center gap-3">
+    <h4 className="text-xs font-semibold uppercase tracking-wider text-white md:text-sm">
+      Follow us
+    </h4>
+    <ul className="mt-3 flex items-center gap-3 md:mt-4 md:gap-4">
       {SOCIALS.map((s) => (
         <li key={s.label}>
-          <a href={s.href} aria-label={s.label} className="text-neutral-400 transition hover:text-white">
-            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 md:h-3 md:w-3" aria-hidden="true">
+          <a
+            href={s.href}
+            aria-label={s.label}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-neutral-400 transition hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+          >
+            <svg viewBox="0 0 24 24" className="h-4 w-4 md:h-4.5 md:w-4.5" aria-hidden="true">
               {s.icon}
             </svg>
           </a>
@@ -102,51 +119,34 @@ const Socials = () => (
 export default function Footer() {
   return (
     <footer className="w-full bg-neutral-900 text-white">
-      <div className="mx-auto max-w-7xl px-5 pb-8 pt-10 sm:px-6 md:px-10 md:pb-6 md:pt-14 lg:px-16">
-        <div className="md:grid md:grid-cols-[1.5fr_1fr_1fr_1fr_1fr] md:gap-8">
-          {/* brand */}
-          <div>
+      <div className="mx-auto max-w-7xl px-5 pb-10 pt-12 sm:px-6 md:px-10 md:pb-8 md:pt-16 lg:px-16">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr] lg:gap-10">
+          {/* brand — full width on mobile, first column on lg */}
+          <div className="col-span-2 md:col-span-3 lg:col-span-1">
             <Logo />
-            <p className="mt-4 max-w-[220px] text-[13px] leading-relaxed text-neutral-300 md:mt-5 md:max-w-[150px] md:text-[8px] md:leading-relaxed">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-neutral-300 md:max-w-sm">
               <span className="font-semibold text-white">Livevisa</span> is the world's leading visa
               application for travelers.
             </p>
           </div>
 
-          {/* mobile: two independent stacks */}
-          <div className="mt-10 grid grid-cols-2 gap-x-6 md:hidden">
-            <div className="space-y-8">
-              <LinkColumn group={G.products} />
-              <LinkColumn group={G.company} />
-              <LinkColumn group={G.partner} />
-            </div>
-            <div className="space-y-8">
-              <LinkColumn group={G.resources} />
-              <LinkColumn group={G.explore} />
-              <Socials />
-            </div>
-          </div>
+          <LinkColumn group={G.products} />
+          <LinkColumn group={G.company} />
+          <LinkColumn group={G.partner} />
+          <LinkColumn group={G.resources} />
+          <LinkColumn group={G.explore} />
 
-          {/* desktop: columns */}
-          <div className="hidden md:block">
-            <LinkColumn group={G.products} />
-          </div>
-          <div className="hidden space-y-8 md:block">
-            <LinkColumn group={G.company} />
-            <LinkColumn group={G.partner} />
-          </div>
-          <div className="hidden space-y-8 md:block">
-            <LinkColumn group={G.resources} />
-            <LinkColumn group={G.explore} />
-          </div>
-          <div className="hidden md:block">
+          {/* socials span full width on mobile, single column on lg */}
+          <div className="col-span-2 md:col-span-3 lg:col-span-1">
             <Socials />
           </div>
         </div>
 
-        <p className="mt-12 text-[10px] text-neutral-400 md:mt-16 md:text-[8px]">
-          Copyright © 2024 Livevisa Inc. All rights reserved.
-        </p>
+        <div className="mt-12 border-t border-white/10 pt-6 md:mt-16 md:pt-8">
+          <p className="text-xs text-neutral-400 md:text-sm">
+            Copyright © 2024 Livevisa Inc. All rights reserved.
+          </p>
+        </div>
       </div>
     </footer>
   );

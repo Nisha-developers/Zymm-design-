@@ -10,7 +10,7 @@ const SearchIcon = ({ className = "" }) => (
 );
 
 const PassportIcon = () => (
-  <svg viewBox="0 0 24 24" className="h-3 w-3" fill="currentColor" aria-hidden="true">
+  <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true">
     <path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm6 4a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7ZM8 17h8v1.5H8V17Z" />
   </svg>
 );
@@ -26,14 +26,14 @@ export default function TravelCta() {
   };
 
   return (
-    <section id="get-visa" className="w-full bg-neutral-900 px-3 pb-6 md:px-6 md:pb-10">
-      <div className="mx-auto flex max-w-7xl flex-col rounded-[28px] bg-black px-5 pb-5 pt-14 md:flex-row md:items-center md:justify-between md:gap-10 md:rounded-[32px] md:px-14 md:py-14 lg:px-16">
+    <section id="get-visa" className="w-full bg-neutral-900 px-3 pb-8 md:px-6 md:pb-12">
+      <div className="mx-auto flex max-w-7xl flex-col rounded-[28px] bg-black px-5 pb-5 pt-12 md:flex-row md:items-center md:justify-between md:gap-10 md:rounded-[32px] md:px-12 md:py-14 lg:px-16">
         {/* copy */}
-        <div className="text-center md:text-left">
-          <h2 className="text-[44px] font-semibold leading-[1.05] tracking-tight text-white md:text-[34px] md:leading-tight lg:text-[38px]">
+        <div className="text-center md:max-w-md md:text-left">
+          <h2 className="text-4xl font-semibold leading-[1.1] tracking-tight text-white sm:text-5xl md:text-4xl lg:text-5xl">
             Travel without limit
           </h2>
-          <p className="mx-auto mt-4 max-w-[210px] text-[13px] leading-relaxed text-neutral-200 md:mx-0 md:mt-3 md:max-w-none md:text-[10px]">
+          <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-neutral-300 md:mx-0 md:mt-3 md:text-base">
             Find the right visa, apply in seconds and travel safely.
           </p>
         </div>
@@ -41,10 +41,13 @@ export default function TravelCta() {
         {/* form panel */}
         <form
           onSubmit={handleSubmit}
-          className="mt-16 flex flex-col gap-2 rounded-2xl bg-neutral-900 p-2 md:mt-0 md:w-[400px] md:shrink-0 md:flex-row md:gap-2 lg:w-[430px]"
+          className="mt-10 flex flex-col gap-2 rounded-2xl bg-neutral-900 p-2 md:mt-0 md:w-full md:max-w-md md:shrink-0 md:flex-row md:items-stretch md:gap-2 lg:max-w-lg"
         >
-          <div className="flex-1 rounded-xl bg-neutral-800 p-3">
-            <label htmlFor="passport-country" className="flex items-center gap-1.5 text-[11px] font-semibold text-white md:text-[9px]">
+          <div className="flex-1 rounded-xl bg-neutral-800 p-3 md:p-3.5">
+            <label
+              htmlFor="passport-country"
+              className="flex items-center gap-1.5 text-xs font-semibold text-white md:text-[13px]"
+            >
               <PassportIcon />
               Your Passport
             </label>
@@ -54,23 +57,19 @@ export default function TravelCta() {
                 id="passport-country"
                 value={country}
                 onChange={(e) => setCountry(e.target.value)}
-                className={`w-full appearance-none rounded-lg bg-neutral-900 px-3 py-2.5 pr-9 text-[11px] outline-none focus-visible:ring-2 focus-visible:ring-white md:py-2 md:text-[9px] ${
-                  country ? "text-white" : "text-transparent"
+                className={`min-h-11 w-full appearance-none rounded-lg bg-neutral-900 px-3 py-2.5 pr-10 text-sm outline-none focus-visible:ring-2 focus-visible:ring-white md:min-h-10 ${
+                  country ? "text-white" : "text-neutral-400"
                 }`}
               >
-                <option value="">Enter your country</option>
+                <option value="">Where are you from?</option>
                 {COUNTRIES.map((c) => (
-                  <option key={c} value={c}>{c}</option>
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
                 ))}
               </select>
-              {!country && (
-                <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[11px] text-neutral-400 md:text-[9px]">
-                  <span className="md:hidden">Where are you from?</span>
-                  <span className="hidden md:inline">Enter your country</span>
-                </span>
-              )}
-              <span className="pointer-events-none absolute right-2 top-1/2 flex h-4 w-4 -translate-y-1/2 items-center justify-center rounded-full bg-white">
-                <svg viewBox="0 0 24 24" className="h-2.5 w-2.5" fill="none" aria-hidden="true">
+              <span className="pointer-events-none absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-white">
+                <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" aria-hidden="true">
                   <path d="M6 9l6 6 6-6" stroke="#000" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
@@ -79,10 +78,10 @@ export default function TravelCta() {
 
           <button
             type="submit"
-            className="flex items-center justify-center gap-2 rounded-xl bg-white py-4 text-sm font-semibold text-black transition hover:bg-neutral-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:w-28 md:flex-col md:gap-3 md:py-0 md:text-[10px]"
+            className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-4 py-4 text-sm font-semibold text-black transition hover:bg-neutral-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 md:min-h-0 md:w-32 md:flex-col md:gap-2 md:py-3 md:text-sm"
           >
+            <SearchIcon className="h-5 w-5 order-1 md:order-2 md:h-6 md:w-6" />
             <span className="order-2 md:order-1">Find e-visa</span>
-            <SearchIcon className="order-1 h-4 w-4 md:order-2 md:h-6 md:w-6" />
           </button>
         </form>
       </div>
