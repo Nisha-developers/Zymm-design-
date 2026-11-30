@@ -13,6 +13,7 @@ import LandingPage from './pages/LandingPage';
 import Popups1 from './components/Popups/Popups1';
 import Popups2 from './components/Popups/Popups2';
 import Popups3 from './components/Popups/Popups3';
+import Blog from './pages/Blog';
 
 function PageLayout({
   children,
@@ -158,7 +159,9 @@ export default function App() {
       <Route path="/pop3" element={<Popups3/>} />
        <Route path="/landing" element={<LandingPage/>} />
       <Route path="/newchat" element={<ChatPage onClose={() => navigate('/')} />} />
+        <Route path='/blog' element={<Blog />}/>
       <Route path="*" element={<Navigate to="/" replace />} />
+      
     </Routes>
   );
 }
