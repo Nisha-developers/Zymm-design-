@@ -3,6 +3,9 @@ import Navbar from "../components/AboutUs/Navbar";
 import Hero from "../components/AboutUs/Hero";
 import Stats from "../components/AboutUs/Stats";
 import OurStory from "../components/AboutUs/OurStory";
+import OurValues from "../components/AboutUs/OurValues";
+import JoinTheMakers from "../components/AboutUs/JoinTheMakers";
+import Testimonials from "../components/AboutUs/Testimonials";
 
 
 // tweak the timing here (ms)
@@ -43,6 +46,9 @@ export default function AboutUs() {
        <Hero />
        <Stats visibleCount={cards} />
        <OurStory/>
+       <OurValues/>
+       <JoinTheMakers />
+       <Testimonials/>
         {/* next sections go here */}
       </main>
     </div>
