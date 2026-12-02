@@ -6,6 +6,10 @@ import OurStory from "../components/AboutUs/OurStory";
 import OurValues from "../components/AboutUs/OurValues";
 import JoinTheMakers from "../components/AboutUs/JoinTheMakers";
 import Testimonials from "../components/AboutUs/Testimonials";
+import GoodStuff from "../components/AboutUs/GoodStuff";
+import CareersCta from "../components/AboutUs/CareersCta";
+import FourLeggedCrew from "../components/AboutUs/FourLeggedCrew";
+import Footer from "../components/AboutUs/Footer";
 
 
 // tweak the timing here (ms)
@@ -49,6 +53,10 @@ export default function AboutUs() {
        <OurValues/>
        <JoinTheMakers />
        <Testimonials/>
+       <GoodStuff/>
+       <CareersCta/>
+       <FourLeggedCrew/>
+       <Footer/>
         {/* next sections go here */}
       </main>
     </div>
