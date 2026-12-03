@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 const POSTS = [
   {
     id: 1,
@@ -37,12 +39,12 @@ function PostCard({ post }) {
         </time>
 
         <h3 className="mt-3 text-lg font-semibold leading-snug tracking-tight text-white md:text-xl">
-          <a
-            href="#"
+          <Link
+            to="/PageDetails"
             className="transition hover:underline focus:outline-none focus-visible:underline"
           >
             {post.title}
-          </a>
+          </Link>
         </h3>
 
         <p className="mt-3 text-sm leading-relaxed text-neutral-400 md:text-[15px]">
@@ -98,12 +100,12 @@ export default function Newsroom({ posts = POSTS }) {
 
         {/* view more */}
         <div className="mt-10 flex justify-center md:mt-12">
-          <a
-            href="#"
+          <Link
+            to="/PageDetails"
             className="inline-flex w-full items-center justify-center rounded-full border border-white/70 px-8 py-3 text-sm font-medium text-white transition hover:bg-white hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900 sm:w-auto"
           >
             View more
-          </a>
+          </Link>
         </div>
       </div>
     </section>

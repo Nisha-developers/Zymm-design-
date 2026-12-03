@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 
 const DESC_A =
   "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip. Ut enim ad minim.";
@@ -48,32 +49,29 @@ const Chevron = () => (
 function BlogCard({ blog }) {
   return (
     <article className="flex flex-col">
-      <a
-        href="#"
-        className="block aspect-[16/9] w-full overflow-hidden rounded-2xl bg-neutral-100 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+      <Link
+        to="/PageDetails"
+        className="group flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 rounded-2xl"
       >
-        {blog.image ? (
-          <img
-            src={blog.image}
-            alt={blog.title}
-            loading="lazy"
-            className="h-full w-full object-cover transition duration-300 hover:scale-105"
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center text-sm text-neutral-400">
-            Image coming soon
-          </div>
-        )}
-      </a>
+        <div className="block aspect-[16/9] w-full overflow-hidden rounded-2xl bg-neutral-100 transition">
+          {blog.image ? (
+            <img
+              src={blog.image}
+              alt={blog.title}
+              loading="lazy"
+              className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center text-sm text-neutral-400">
+              Image coming soon
+            </div>
+          )}
+        </div>
 
-      <h3 className="mt-4 text-lg font-bold leading-snug tracking-tight text-neutral-900 md:text-xl">
-        <a
-          href="#"
-          className="transition hover:underline focus:outline-none focus-visible:underline"
-        >
+        <h3 className="mt-4 text-lg font-bold leading-snug tracking-tight text-neutral-900 group-hover:underline md:text-xl">
           {blog.title}
-        </a>
-      </h3>
+        </h3>
+      </Link>
 
       <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-neutral-600 md:text-[15px]">
         {blog.description}
