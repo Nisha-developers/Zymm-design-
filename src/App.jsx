@@ -17,6 +17,7 @@ import Blog from './pages/Blog';
 import AboutUs from './pages/AboutUs';
 import ArticlePage from './pages/Articlepage';
 import Career from './pages/Career';
+import RoleDetail from './components/Career/RoleDetail';
 
 
 function PageLayout({
@@ -168,6 +169,7 @@ export default function App() {
         <Route path='/PageDetails' element={<ArticlePage/>}/>
          <Route path='/Career' element={<Career/>}/>
       <Route path="*" element={<Navigate to="/" replace />} />
+       <Route path="/careers/:slug" element={<RoleDetail/>} />
       
     </Routes>
   );
