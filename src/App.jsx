@@ -16,6 +16,7 @@ import Popups3 from './components/Popups/Popups3';
 import Blog from './pages/Blog';
 import AboutUs from './pages/AboutUs';
 import ArticlePage from './pages/Articlepage';
+import Career from './pages/Career';
 
 
 function PageLayout({
@@ -165,6 +166,7 @@ export default function App() {
         <Route path='/blog' element={<Blog />}/>
         <Route path='/Aboutus' element={<AboutUs/>}/>
         <Route path='/PageDetails' element={<ArticlePage/>}/>
+         <Route path='/Career' element={<Career/>}/>
       <Route path="*" element={<Navigate to="/" replace />} />
       
     </Routes>
