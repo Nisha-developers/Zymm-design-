@@ -75,7 +75,7 @@ export default function UserBubble({ text, onEdit, edited = false, variant = 'ch
   return (
     // tabIndex lets a tap focus the message on touch screens, which reveals the actions (focus-within).
     <div tabIndex={0} className="group flex max-w-[80%] flex-col items-end outline-none md:max-w-[75%]">
-      <div className={`flex items-start gap-2 whitespace-pre-wrap [overflow-wrap:anywhere] ${BUBBLE[variant]}`}>
+      <div className={`flex items-start min-w-[200px] min-h-[60px] gap-2 whitespace-pre-wrap [overflow-wrap:anywhere] ${BUBBLE[variant]}`}>
         {leading}
         <p>{text}</p>
       </div>

@@ -20,7 +20,7 @@ export default function ChatMessage({
   }
 
   return (
-        <div className="flex items-start justify-start gap-3 mb-6">
+        <div className="flex items-center justify-start gap-3 mb-6">
       <div className="flex shrink-0 items-center justify-center rounded-md bg-transparent md:mt-[-2px]">
         <img src={ring} alt="" className="h-8 w-8 object-contain" />
       </div>
@@ -31,7 +31,7 @@ export default function ChatMessage({
             className={isAnimating ? "opacity-0 animate-fade-in inline-block mr-1" : "inline-block mr-1"}
             style={isAnimating ? { animationDelay: `${index * 100}ms`, animationFillMode: 'forwards' } : {}}
           >
-            {word}{' '}
+            {word}{' '} 
           </span>
         ))}
         {cards?.length > 0 && (
