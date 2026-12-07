@@ -40,7 +40,10 @@ export default function AssistantPage({ onMenuClick }) {
   // Only the current exchange fits on this screen; the chat button opens the full conversation.
   const lastUserIndex = messages.findLastIndex((m) => m.role === 'user');
   const history = messages.length
-    ? messages.slice(Math.max(lastUserIndex, 0)).map((m) => ({ id: m.id, sender: m.role, text: m.text, edited: m.edited, cards: m.cards }))
+    ? messages
+        .slice(Math.max(lastUserIndex, 0))
+        .filter((message) => message.role === 'bot')
+        .map((m) => ({ id: m.id, sender: m.role, text: m.text, edited: m.edited, cards: m.cards }))
     : [{ sender: 'bot', text: GREETING }];
 
   useEffect(() => {
@@ -179,7 +182,6 @@ export default function AssistantPage({ onMenuClick }) {
         <Orb
           state={voice}
           levelRef={levelRef}
-          compact={voice !== 'idle' || hasStartedConversation}
         />
       </div>
 

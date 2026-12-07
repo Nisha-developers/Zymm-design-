@@ -8,17 +8,20 @@ export default function ChatHistory({ history, onEdit, onOpenCards }) {
     chatRef.current?.scrollTo?.({ top: 0, behavior: 'smooth' });
   }, [history]);
 
-  // Zymm's answer sits on top and your message sits underneath it, closest to the mic.
+  // Keep the latest assistant response at the top of the orb view.
   const ordered = [...history].reverse();
 
   return (
-    <div ref={chatRef} className="mx-auto min-h-0 w-full max-w-md md:max-w-2xl flex-1 overflow-y-auto px-6 pt-4 hide-scrollbar flex flex-col gap-3">
-      {/* mt-auto keeps a short exchange sitting just above the mic; long answers still scroll */}
-      <div className="mt-auto flex flex-col gap-3">
+    <div ref={chatRef} className="mx-auto -mt-3 min-h-0 w-full max-w-md md:max-w-2xl flex-1 overflow-y-auto px-6 pt-0 hide-scrollbar flex flex-col gap-3 md:-mt-4">
+      <div className="flex flex-col gap-3">
       {ordered.map((msg, idx) => (
         <div 
           key={msg.id ?? idx}
-          className={`flex max-w-full flex-col ${msg.sender === 'user' ? 'w-full items-end' : 'self-start items-start'}`}
+          className={`flex max-w-full flex-col ${
+            msg.sender === 'user'
+              ? 'w-full items-end'
+              : 'w-full items-center'
+          }`}
         >
           {msg.sender === 'user' ? (
             <UserBubble
@@ -28,7 +31,7 @@ export default function ChatHistory({ history, onEdit, onOpenCards }) {
               onEdit={onEdit && msg.id ? (text) => onEdit(msg.id, text) : undefined}
             />
           ) : (
-            <div className="text-white text-[17px] md:text-[20px] md:text-center font-medium leading-snug whitespace-pre-wrap [text-shadow:0_1px_3px_rgba(0,0,0,0.45)]">
+            <div className="w-full text-center font-[Inter,ui-sans-serif,system-ui,sans-serif] text-[20px] font-normal leading-snug text-white md:text-[24px] whitespace-pre-wrap [text-shadow:0_1px_3px_rgba(0,0,0,0.45)]">
               {msg.text}
               {msg.cards?.length > 0 && (
                 <div className="mt-3">

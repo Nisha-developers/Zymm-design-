@@ -34,10 +34,14 @@ export default function AssistantInput({ onMicClick, onMessageClick, onClose, is
       </div>
 
       <button onClick={onMessageClick} aria-label="Open text chat" className={SIDE}>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-          <line x1="9" y1="10" x2="15" y2="10"></line>
-          <line x1="9" y1="14" x2="15" y2="14"></line>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 184" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path fillRule="evenodd" d="M0 0h300v184H0zM8 8v168h284V8z"/>
+          <rect x="44" y="40" width="214" height="10"/>
+          <rect x="44" y="76" width="214" height="10"/>
+          <rect x="44" y="112" width="198" height="10"/>
+          <rect x="44" y="144" width="16" height="10"/>
+          <rect x="104" y="144" width="92" height="10"/>
+          <rect x="242" y="144" width="16" height="10"/>
         </svg>
       </button>
     </div>
