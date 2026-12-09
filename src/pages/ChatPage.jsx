@@ -5,7 +5,6 @@ import WelcomeCard from '../components/NewChat/WelcomeCard.jsx'
 import InfoList from '../components/NewChat/InfoList.jsx'
 import DateStamp from '../components/NewChat/DateStamp.jsx'
 import MessageList from '../components/NewChat/MessageList.jsx'
-import SuggestionChips from '../components/NewChat/SuggestionChips.jsx'
 import Composer from '../components/NewChat/Composer.jsx'
 
 /**
@@ -45,8 +44,7 @@ export default function ChatPage({ onClose = () => window.history.back() }) {
           >
             <WelcomeCard onClose={onClose} className="md:hidden" />
             <DateStamp date={startedAt} />
-            <MessageList messages={messages} typing={typing} />
-            <SuggestionChips used={usedChips} onPick={send} />
+            <MessageList messages={messages} typing={typing} used={usedChips} onPick={send} />
           </div>
           <Composer onSend={send} disabled={typing} />
         </section>

@@ -9,7 +9,7 @@ export default function TeamAvatars() {
   return (
     <div className="flex">
       {TEAM.map(({ i, c }) => (
-        <div key={i} className={`-mr-2 grid h-10 w-10 place-items-center rounded-full border-2 border-[#555] bg-gradient-to-br text-sm font-semibold text-white ${c}`}>
+        <div key={i} className={`-mr-2 grid h-9 w-9 place-items-center rounded-full border-2 border-[#555] bg-gradient-to-br text-xs font-semibold text-white ${c}`}>
           {i}
         </div>
       ))}

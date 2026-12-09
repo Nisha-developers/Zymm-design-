@@ -7,8 +7,7 @@ const Pill = ({ children }) => (
 export default function NavBar() {
   return (
     <div aria-hidden className="flex items-center justify-between bg-top px-3.5 pb-3.5 pt-3.5 md:hidden">
-      <Pill><ArrowLeft className="h-[22px] w-[22px] blur-[.6px]" /></Pill>
-      <Pill><Camera className="h-[22px] w-[22px] blur-[.6px]" /></Pill>
+      
     </div>
   )
 }
