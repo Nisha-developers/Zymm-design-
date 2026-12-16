@@ -1,0 +1,3 @@
+company,title,location,work_mode,salary_min,salary_max,about,requirements,apply_email,apply_url,job_type
+Example Co,Marketing Manager,"New York, NY",hybrid,95000,130000,"Lead campaigns for our consumer brand.",SEO; Email marketing; Analytics,careers@example-co.example,https://example-co.example/jobs/1,Full-time
+Example Co,Software Engineer,Remote,remote,120000,160000,"Build and ship our web platform.",React; Python; REST APIs,careers@example-co.example,,Full-time

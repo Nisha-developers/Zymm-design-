@@ -1,0 +1,7 @@
+Django>=5.1,<6
+channels>=4.2,<5
+daphne>=4.1,<5
+django-cors-headers>=4.6,<5
+
+# Optional: PDF fallback when no Chrome/Edge/Chromium is installed (also needs Pango on the system)
+# weasyprint
