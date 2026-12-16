@@ -19,6 +19,7 @@ import ArticlePage from './pages/Articlepage';
 import Career from './pages/Career';
 import RoleDetail from './components/Career/RoleDetail';
 import SchedulingPage from './pages/SchedulingPage';
+import IntegrationsPage from './pages/IntegrationsPage';
 
 
 function PageLayout({
@@ -167,6 +168,7 @@ export default function App() {
       <Route path="/newchat" element={<ChatPage onClose={() => navigate('/')} />} />
         <Route path='/blog' element={<Blog />}/>
         <Route path='/Aboutus' element={<AboutUs/>}/>
+        <Route path='/Instegration' element={<IntegrationsPage/>}/>
         <Route path='/PageDetails' element={<ArticlePage/>}/>
          <Route path='/Calender' element={<SchedulingPage/>}/>
          <Route path='/Career' element={<Career/>}/>
