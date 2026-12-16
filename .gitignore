@@ -17,9 +17,6 @@ dist-ssr
 .env.*
 !.env.example
 
-# Keep the separate backend repository out of this frontend repository.
-/zymm-backend/
-
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
