@@ -8,7 +8,7 @@ export default function CustomersPage() {
   const [menu, setMenu] = useState(false);
 
   return (
-    <div className="h-dvh bg-[#1c1c1c] xl:p-8">
+    <div className="h-dvh bg-[#1c1c1c]">
       <div className="flex h-full overflow-hidden bg-neutral-950 text-xs text-neutral-400">
         <Sidebar open={menu} onClose={() => setMenu(false)} />
         <main className="flex min-w-0 flex-1 flex-col">
