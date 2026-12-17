@@ -1,67 +1,43 @@
-import { Building2, CircleUser, Users, ChevronsUpDown, Ellipsis, Sigma, ListFilter, Calendar, Plus } from "lucide-react";
-import { Dot, Stack, Item } from "./ui";
+import { Calendar, Plus, ListFilter, Building2, CircleUser, Users, ChevronsUpDown } from "lucide-react";
+import { Dot, Stack } from "./Avatars";
 
-const rows = `Global Dynamics Corp|John Sir|6
-Innovatech Industries|Michael Smith|6
-Pioneer Technologies|Emily Johnson|8
-Heritage Manufacturing|Sarah Davis|1
-Summit Software Systems|Chris Wilson|5
-Apex Consulting Group|Daniel Garcia|4
-Vertex Financial Services|James Lee|6
-Evergreen Logistics|Sarah Davis|5
-Crestview Communications|Daniel Garcia|4
-Legacy Health Solutions|Patricia Harris|7
-Frontier Energy Corp|Robert Clark|6
-Noble Industries|Mary Lewis|6
-Summit Software Systems|William Walker|4
-Apex Consulting Group|Linda Hall|5
-Evergreen Logistics|John Sir|5
-Crestview Communications|Emily Johnson|1
-Legacy Health Solutions|Chris Wilson|5
-Frontier Energy Corp|Robert Clark|3
-Noble Industries|Mary Lewis|5
-Noble Industries|Linda Hall|5`.split("\n").map((r) => r.split("|"));
+const cols = "grid grid-cols-[1.4fr_1fr] sm:grid-cols-[1.5fr_1.1fr_70px] items-center";
+const cell = "flex h-full min-w-0 items-center gap-2 border-r border-white/10 px-3 last:border-0";
 
-const grid = "grid grid-cols-[295px_220px_120px] [&>*]:flex [&>*]:items-center [&>*]:border-r [&>*]:border-[#222] [&>*]:px-3";
-
-export default function Table() {
+export default function Table({ rows, selectedId, onSelect }) {
   return (
-    <div className="w-[635px] shrink-0">
-      <div className="flex h-12 items-center gap-3 border-b border-[#222] px-3">
-        <Item icon={ListFilter}>Filters:</Item>
-        <div className="flex divide-x divide-[#333] rounded-md border border-[#333] text-neutral-200">
-          <Item icon={Calendar} className="px-2 py-1">Start Date</Item>
-          <span className="px-2 py-1">Is Within</span>
-          <Item icon={Calendar} className="px-2 py-1">Feb, 2027</Item>
-        </div>
-        <Plus className="size-4" />
+    <section className="flex min-w-0 flex-1 flex-col">
+      <div className="flex h-10 shrink-0 items-center gap-2 overflow-x-auto whitespace-nowrap border-b border-white/10 px-3">
+        <ListFilter className="size-3.5 shrink-0" /> Filters:
+        {["Start Date", "Is Within", "Feb, 2027"].map((f) => (
+          <span key={f} className="flex items-center gap-1 rounded border border-white/10 px-2 py-0.5">
+            {f !== "Is Within" && <Calendar className="size-3" />}{f}
+          </span>
+        ))}
+        <Plus className="size-3.5 shrink-0" />
       </div>
-
-      <div className={`${grid} h-11 border-b border-[#222]`}>
-        <Item icon={Building2}>Account</Item>
-        <Item icon={CircleUser}>Lead</Item>
-        <Item icon={Users}>Team</Item>
+      <div className={`${cols} h-9 shrink-0 border-b border-white/10 text-zinc-500`}>
+        <span className={cell}><Building2 className="size-3.5" />Account</span>
+        <span className={cell}><CircleUser className="size-3.5" />Lead</span>
+        <span className={`${cell} max-sm:hidden`}><Users className="size-3.5" />Team</span>
       </div>
-
-      {rows.map(([account, lead, team], i) => (
-        <div key={i} className={`${grid} h-11 border-b border-[#222] text-neutral-200 ${i === 6 ? "bg-[#1b1b1b]" : ""}`}>
-          <div className="gap-2">
-            <Dot seed={account} square />{account}
-            {i === 6 && <Ellipsis className="ml-auto size-4 text-neutral-500" />}
-          </div>
-          <div className="gap-2">
-            <Dot seed={lead} />{lead}
-            <ChevronsUpDown className="ml-auto size-3 text-neutral-600" />
-          </div>
-          <div><Stack n={Number(team)} offset={i} /></div>
-        </div>
-      ))}
-
-      <div className={`${grid} h-11`}>
-        <Item icon={Sigma}>Total: 120 accounts</Item>
-        <Item icon={Sigma}>Count</Item>
-        <Item icon={Sigma}>Count</Item>
+      <ul className="min-h-0 flex-1 overflow-y-auto">
+        {rows.map((c) => (
+          <li key={c.id}>
+            <button onClick={() => onSelect(c.id)}
+              className={`${cols} h-10 w-full border-b border-white/10 text-left hover:bg-white/5 lg:h-9 ${selectedId === c.id ? "bg-white/10" : ""}`}>
+              <span className={cell}><Dot i={c.id} square /><span className="truncate">{c.name}</span></span>
+              <span className={cell}><Dot i={c.id + 2} /><span className="flex-1 truncate">{c.lead}</span><ChevronsUpDown className="size-3 shrink-0 text-zinc-600" /></span>
+              <span className={`${cell} max-sm:hidden`}><Stack count={c.team} seed={c.id} /></span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div className={`${cols} h-11 shrink-0 border-t border-white/10 text-zinc-500`}>
+        <span className={cell}>Σ Total: 120 accounts</span>
+        <span className={cell}>Σ Count</span>
+        <span className={`${cell} max-sm:hidden`}>Σ Count</span>
       </div>
-    </div>
+    </section>
   );
 }
