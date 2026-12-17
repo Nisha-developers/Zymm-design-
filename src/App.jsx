@@ -23,6 +23,7 @@ import IntegrationsPage from './pages/IntegrationsPage';
 import CustomersPage from './pages/CustomersPage';
 import CustomerDetailPage from './pages/CustomerDetailPage';
 import Documents from './pages/Documents';
+import DataUsage from './pages/DataUsage';
 
 
 function PageLayout({
@@ -177,6 +178,7 @@ export default function App() {
          <Route path='/Calender' element={<SchedulingPage/>}/>
           <Route path="/customer-detail" element={<CustomerDetailPage />} />
          <Route path='/Career' element={<Career/>}/>
+         <Route path='/usage' element={<DataUsage/>}/>
           <Route path='/Docs' element={<Documents/>}/>
       <Route path="*" element={<Navigate to="/" replace />} />
        <Route path="/careers/:slug" element={<RoleDetail/>} />
