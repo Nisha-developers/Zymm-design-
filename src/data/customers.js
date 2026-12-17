@@ -1,0 +1,31 @@
+const rows = [
+  ["Global Dynamics Corp", "John Sir", 6, "120,800.90", 8],
+  ["Innovatech Industries", "Michael Smith", 6, "130,450.75", 9],
+  ["Pioneer Technologies", "Emily Johnson", 8, "140,220.60", 10],
+  ["Heritage Manufacturing", "Sarah Davis", 1, "150,900.40", 11],
+  ["Summit Software Systems", "Chris Wilson", 5, "160,675.50", 12],
+  ["Apex Consulting Group", "Daniel Garcia", 4, "170,310.85", 13],
+  ["Vertex Financial Services", "James Lee", 6, "180,500.00", 14],
+  ["Evergreen Logistics", "Sarah Davis", 5, "190,780.45", 15],
+  ["Crestview Communications", "Daniel Garcia", 4, "200,890.95", 16],
+  ["Legacy Health Solutions", "Patricia Harris", 7, "210,670.15", 17],
+  ["Frontier Energy Corp", "Robert Clark", 7, "220,330.25", 18],
+  ["Noble Industries", "Mary Lewis", 6, "230,555.55", 19],
+  ["Summit Software Systems", "William Walker", 4, "120,800.90", 9],
+  ["Apex Consulting Group", "Linda Hall", 5, "130,450.75", 11],
+  ["Evergreen Logistics", "John Sir", 5, "140,220.60", 12],
+  ["Crestview Communications", "Emily Johnson", 1, "150,900.40", 15],
+  ["Legacy Health Solutions", "Chris Wilson", 5, "150,900.40", 16],
+  ["Frontier Energy Corp", "Robert Clark", 3, "210,670.15", 17],
+  ["Noble Industries", "Mary Lewis", 5, "220,330.25", 18],
+  ["Noble Industries", "Linda Hall", 5, "230,555.55", 19],
+];
+
+export const customers = rows.map(([account, lead, team, amount, day], id) => ({
+  id,
+  account,
+  lead,
+  team,
+  amount,
+  date: `${day}th Feb, 2027`,
+}));

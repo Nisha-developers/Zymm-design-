@@ -20,6 +20,7 @@ import Career from './pages/Career';
 import RoleDetail from './components/Career/RoleDetail';
 import SchedulingPage from './pages/SchedulingPage';
 import IntegrationsPage from './pages/IntegrationsPage';
+import CustomersPage from './pages/CustomersPage';
 
 
 function PageLayout({
@@ -170,6 +171,7 @@ export default function App() {
         <Route path='/Aboutus' element={<AboutUs/>}/>
         <Route path='/Instegration' element={<IntegrationsPage/>}/>
         <Route path='/PageDetails' element={<ArticlePage/>}/>
+         <Route path='/Customers' element={<CustomersPage/>}/>
          <Route path='/Calender' element={<SchedulingPage/>}/>
          <Route path='/Career' element={<Career/>}/>
       <Route path="*" element={<Navigate to="/" replace />} />
