@@ -1,20 +1,56 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Info } from 'lucide-react';
 import YieldBarRow from './YieldBarRow';
 import { YIELD_BENCHMARKS } from '../../data/yieldComparison';
 
 export default function HolyGrailSection() {
   const [showNote, setShowNote] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef(null);
 
   const [featured, ...benchmarks] = YIELD_BENCHMARKS;
   const footnoteText =
     'sUSDe APY data is an average from January 1st 2024 to the present which is based upon weekly data reported by Ethena which assumes no net stake/unstake activity during reward vesting periods.';
 
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="holy-grail"
       className="relative z-10 w-full border-t border-white/[0.06] bg-[#121721] px-6 py-24 sm:py-28 lg:py-36"
     >
+      <style>{`
+        @keyframes hgInfiniteSweep {
+          0% {
+            transform: translateX(-120%);
+          }
+          100% {
+            transform: translateX(320%);
+          }
+        }
+        .hg-infinite-sweep {
+          animation: hgInfiniteSweep 2.6s linear infinite;
+          will-change: transform;
+        }
+      `}</style>
+
       <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-start lg:gap-16">
         {/* Left Column: Editorial Copy */}
         <div className="lg:sticky lg:top-28 lg:col-span-5">
@@ -51,11 +87,16 @@ export default function HolyGrailSection() {
 
         {/* Right Column: Yield Comparison Bars */}
         <div className="flex flex-col gap-7 lg:col-span-7 lg:pl-8">
-          <YieldBarRow item={featured} />
+          <YieldBarRow item={featured} isVisible={isVisible} delay={0} />
 
           <div className="flex flex-col gap-7">
-            {benchmarks.map((item) => (
-              <YieldBarRow key={item.id} item={item} />
+            {benchmarks.map((item, idx) => (
+              <YieldBarRow
+                key={item.id}
+                item={item}
+                isVisible={isVisible}
+                delay={(idx + 1) * 160}
+              />
             ))}
           </div>
         </div>

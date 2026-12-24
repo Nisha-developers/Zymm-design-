@@ -47,7 +47,7 @@ export default function Home() {
         ref={heroRef}
         className="relative flex min-h-screen flex-col justify-between bg-[#06070b]"
       >
-        <Navbar />
+        <Navbar visible={heroInView} />
         <PlanetGlow />
         <div className="flex flex-1 flex-col justify-end">
           <Hero/>
