@@ -25,6 +25,7 @@ import CustomerDetailPage from './pages/CustomerDetailPage';
 import Documents from './pages/Documents';
 import DataUsage from './pages/DataUsage';
 import CrptoPage from './pages/CrptoPage';
+import DashadminPage from './pages/DashadminPage';
 
 
 function PageLayout({
@@ -184,7 +185,7 @@ export default function App() {
           <Route path='/Docs' element={<Documents/>}/>
       <Route path="*" element={<Navigate to="/" replace />} />
        <Route path="/careers/:slug" element={<RoleDetail/>} />
-      
+ <Route path='/dashboards' element={<DashadminPage showNav={false}/>}/>
     </Routes>
   );
 }
