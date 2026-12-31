@@ -26,6 +26,7 @@ import Documents from './pages/Documents';
 import DataUsage from './pages/DataUsage';
 import CrptoPage from './pages/CrptoPage';
 import DashadminPage from './pages/DashadminPage';
+import ApplyPage from './pages/ApplyPage';
 
 
 function PageLayout({
@@ -169,6 +170,7 @@ export default function App() {
       <Route path="/analysis" element={<AnalysisPage/>} />
       <Route path="/pop1" element={<Popups1/>} />
       <Route path="/pop2" element={<Popups2/>} />
+      <Route path="/apply" element={<ApplyPage/>} />
       <Route path="/pop3" element={<Popups3/>} />
        <Route path="/landing" element={<LandingPage/>} />
       <Route path="/newchat" element={<ChatPage onClose={() => navigate('/')} />} />
