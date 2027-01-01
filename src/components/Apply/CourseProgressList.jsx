@@ -25,18 +25,18 @@ export default function CourseProgressList({ onSeeAll }) {
   return (
     <section className="py-4 lg:py-6">
       <div className="mb-4 flex items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold text-white sm:text-2xl">Continue learning</h2>
+        <h2 className="text-lg font-semibold text-white sm:text-2xl">Live Campaigns</h2>
         <button type="button" onClick={onSeeAll} className="shrink-0 text-sm font-medium text-[#7c53f6] hover:underline sm:text-base">
           See all &#8250;
         </button>
       </div>
 
-      <ul className="flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:gap-4">
+      <ul tabIndex={0} aria-label="Live campaigns" className="flex max-h-80 flex-col gap-3 overflow-y-auto rounded-2xl border border-white/10 p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white lg:grid lg:max-h-[28rem] lg:auto-rows-max lg:grid-cols-2 lg:gap-4 lg:p-4">
         {courses.map((course) => (
           <li
             key={course.id}
             tabIndex={0}
-            className="overflow-x-auto rounded-2xl bg-[#262626] lg:min-w-0 lg:border lg:border-white/10 lg:transition-colors lg:hover:border-[#7c53f6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
+            className="shrink-0 overflow-x-auto rounded-2xl bg-[#262626] lg:min-w-0 lg:border lg:border-white/10 lg:transition-colors lg:hover:border-[#7c53f6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
           >
             <div className="flex w-max min-w-full items-center gap-3 p-3 sm:gap-4 sm:p-4 lg:w-full">
               <img

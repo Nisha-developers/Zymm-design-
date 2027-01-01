@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import course1 from "../../assets/course-1.jpg";
 import course2 from "../../assets/course-2.jpg";
 import course3 from "../../assets/course-3.jpg";
@@ -18,22 +19,21 @@ const courses = [
   { id: 8, image: course8, title: "Python for Beginners", price: 129.9, color: "from-slate-700 to-blue-400" },
 ];
 
-export default function FeaturedCourses({ onSeeAll, onSelect }) {
+export default function FeaturedCourses() {
   return (
     <section className="py-4 lg:py-6">
       <div className="mb-4 flex items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold text-white sm:text-2xl">Previous campaign</h2>
-        <button type="button" onClick={onSeeAll} className="shrink-0 text-sm font-medium text-[#7c53f6] hover:underline sm:text-base">
+        <h2 className="text-lg font-semibold text-white sm:text-2xl">Previous campaigns</h2>
+        <Link to="/Career" className="shrink-0 text-sm font-medium text-[#7c53f6] hover:underline sm:text-base">
           See all &#8250;
-        </button>
+        </Link>
       </div>
 
       <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:pb-0">
         {courses.map((course) => (
           <li key={course.id} className="w-[65%] shrink-0 snap-start sm:w-[42%] md:w-[31%] lg:w-auto">
-            <button
-              type="button"
-              onClick={() => onSelect?.(course)}
+            <Link
+              to="/Career"
               className="flex h-full w-full flex-col overflow-hidden rounded-2xl bg-[#262626] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white lg:border lg:border-white/10 lg:transition lg:hover:-translate-y-1 lg:hover:border-[#7c53f6]"
             >
               <div className={`aspect-[4/5] w-full lg:aspect-square bg-gradient-to-br ${course.color}`}>
@@ -43,7 +43,7 @@ export default function FeaturedCourses({ onSeeAll, onSelect }) {
                 <h3 className="truncate text-sm font-medium text-white sm:text-base">{course.title}</h3>
                 <p className="mt-1 text-sm font-semibold text-[#7c53f6]">${course.price.toFixed(2)}</p>
               </div>
-            </button>
+            </Link>
           </li>
         ))}
       </ul>
